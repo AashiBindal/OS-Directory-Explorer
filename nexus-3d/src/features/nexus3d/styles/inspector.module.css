@@ -1,0 +1,222 @@
+.inspector {
+  position: absolute;
+  z-index: 4;
+  inset: var(--topbar) 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: var(--inspector);
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--glass);
+  border-left: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+
+.inspector h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.head > svg {
+  flex: none;
+  color: var(--soft);
+}
+
+.head[data-kind="directory"] > svg {
+  color: var(--blue);
+}
+
+.head[data-shared="true"] > svg {
+  color: var(--violet);
+}
+
+.head h2 {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.head p {
+  margin-top: 2px;
+  color: var(--soft);
+}
+
+.properties {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.properties > div {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+}
+
+.properties dt {
+  color: var(--soft);
+}
+
+.properties dd {
+  overflow-wrap: anywhere;
+}
+
+.path {
+  font-family: var(--nx-mono), monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.references li {
+  display: flex;
+  align-items: center;
+  border-left: 2px solid var(--line);
+}
+
+.references li[data-active="true"] {
+  background: var(--hover);
+  border-color: var(--violet);
+}
+
+.references li > button:first-child {
+  flex: 1;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-family: var(--nx-mono), monospace;
+  font-size: 12.5px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.references li > button:hover {
+  color: var(--accent);
+}
+
+.unlink {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--soft);
+}
+
+.quick {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quick button,
+.actions button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 10px;
+  font-size: 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.quick button {
+  justify-content: center;
+}
+
+.quick button:hover:not(:disabled),
+.actions button:hover,
+.actions button[aria-expanded="true"] {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+.actions .danger {
+  grid-column: 1 / -1;
+  color: var(--alert);
+}
+
+.actions .danger:hover {
+  border-color: var(--alert);
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form input[aria-invalid="true"] {
+  border-color: var(--alert);
+}
+
+.form .inline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 400;
+}
+
+.inline input {
+  width: 110px;
+}
+
+.note,
+.error {
+  font-size: 13px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--alert);
+}
+
+.form button {
+  min-height: 40px;
+  font-weight: 650;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.form button:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 1079px) {
+  .inspector {
+    position: static;
+    width: auto;
+    background: none;
+    border: 0;
+    backdrop-filter: none;
+  }
+
+  .quick button,
+  .actions button {
+    min-height: 44px;
+  }
+}

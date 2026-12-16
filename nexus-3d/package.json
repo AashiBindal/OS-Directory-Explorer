@@ -1,0 +1,28 @@
+{
+  "name": "nexus-3d",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsc -p tests/nexus3d/tsconfig.json && node node_modules/.cache/nexus-tests/tests/nexus3d/engine.test.js"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "typescript": "^5"
+  }
+}

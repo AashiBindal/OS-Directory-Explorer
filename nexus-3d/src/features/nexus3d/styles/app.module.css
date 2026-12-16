@@ -1,0 +1,420 @@
+/* Design tokens, page frame and controls shared by every view. */
+.nexus {
+  --bg: #060a24;
+  --bg-deep: #040719;
+  --glow-a: rgba(56, 92, 255, 0.34);
+  --glow-b: rgba(138, 61, 255, 0.28);
+  --ink: #e9eeff;
+  --soft: #adb9e8;
+  --line: rgba(128, 156, 255, 0.24);
+  --glass: rgba(9, 15, 52, 0.68);
+  --solid: #0c133f;
+  --field: rgba(4, 8, 32, 0.6);
+  --hover: rgba(96, 134, 255, 0.16);
+  --blue: #6ea0ff;
+  --cyan: #4ff0ff;
+  --violet: #b78cff;
+  --alert: #ff7d9c;
+  --good: #66efc3;
+  --accent: #4ff0ff;
+  --accent-ink: #04112e;
+  --topbar: 52px;
+  --sidebar: 248px;
+  --inspector: 300px;
+  --panel: 216px;
+
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--bg-deep);
+  isolation: isolate;
+  color-scheme: dark;
+  font-family: var(--nx-sans), "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A fixed layer keeps the glow still while long pages scroll. */
+.nexus::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(60% 55% at 62% 38%, var(--glow-a), transparent 70%), radial-gradient(45% 50% at 88% 82%, var(--glow-b), transparent 72%), linear-gradient(var(--bg), var(--bg-deep));
+}
+
+.nexus[data-theme="light"] {
+  --bg: #eaf0ff;
+  --bg-deep: #d9e2fb;
+  --glow-a: rgba(255, 255, 255, 0.95);
+  --glow-b: rgba(176, 140, 255, 0.28);
+  --ink: #0f1a4a;
+  --soft: #45528a;
+  --line: rgba(44, 74, 180, 0.24);
+  --glass: rgba(250, 252, 255, 0.74);
+  --solid: #f7f9ff;
+  --field: rgba(255, 255, 255, 0.85);
+  --hover: rgba(42, 95, 230, 0.1);
+  --blue: #2457d8;
+  --cyan: #006f8c;
+  --violet: #6f2ad2;
+  --alert: #b91545;
+  --good: #07694c;
+  --accent: #2457d8;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+.nexus *,
+.nexus *::before,
+.nexus *::after {
+  box-sizing: border-box;
+}
+
+.nexus :where(h1, h2, h3, p, ul, ol, dl, dd, figure, pre) {
+  margin: 0;
+  padding: 0;
+}
+
+.nexus :where(ul, ol) {
+  list-style: none;
+}
+
+.nexus :where(h1, h2, h3) {
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.nexus :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+.nexus :where(button) {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.nexus :where(button:disabled) {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.nexus :where(code, pre) {
+  font-family: var(--nx-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  font-variant-ligatures: none;
+}
+
+.nexus :where(input, select) {
+  min-height: 36px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background-color: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.nexus :where(option) {
+  color: var(--ink);
+  background: var(--solid);
+}
+
+.nexus :where(button, input, select, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nexus ::selection {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.iconButton {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--soft);
+  border-radius: 4px;
+}
+
+.iconButton:hover:not(:disabled),
+.iconButton[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.iconButton[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+/* Frame ------------------------------------------------------------------- */
+.shell {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: var(--topbar);
+  padding: 0 8px 0 0;
+  background: var(--glass);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+
+.topbarSlot {
+  flex: 1;
+}
+
+.brand {
+  align-self: stretch;
+  width: var(--sidebar);
+  padding: 0 20px;
+  font-size: 17px;
+  font-weight: 650;
+  font-stretch: 125%;
+  text-align: left;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.menuButton {
+  display: none;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 4;
+  inset: var(--topbar) auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar);
+  overflow: hidden;
+  background: var(--glass);
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+
+.sidebar nav {
+  flex: none;
+  padding: 10px 0;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px 0 18px;
+  color: var(--soft);
+  white-space: nowrap;
+  text-align: left;
+}
+
+.navItem:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.navItem[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--hover), transparent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.navItem[aria-current="page"] svg {
+  color: var(--accent);
+}
+
+.scrim {
+  display: none;
+}
+
+/* Messages ---------------------------------------------------------------- */
+.toasts {
+  position: fixed;
+  z-index: 20;
+  bottom: 20px;
+  left: 50%;
+  width: min(560px, calc(100vw - 24px));
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.nexus:has([data-view="workspace"]) .toasts {
+  bottom: calc(var(--panel) + 40px);
+  left: calc(50% + (var(--sidebar) - var(--inspector)) / 2);
+}
+
+.toast {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  pointer-events: auto;
+  background: var(--solid);
+  border: 1px solid var(--good);
+  border-radius: 6px;
+  box-shadow: 0 16px 48px rgba(2, 5, 24, 0.45);
+  animation: arrive 0.25s ease-out;
+}
+
+.toast[data-tone="error"] {
+  border-color: var(--alert);
+}
+
+.toast > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--good);
+}
+
+.toast[data-tone="error"] > svg {
+  color: var(--alert);
+}
+
+.toast p {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.toast button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -2px -6px 0 0;
+  color: var(--soft);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  color: var(--ink);
+  background: var(--solid);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 30px 90px rgba(2, 5, 24, 0.6);
+}
+
+.dialog::backdrop {
+  background: rgba(3, 6, 26, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.dialog h2 {
+  font-size: 20px;
+}
+
+.dialog p {
+  margin: 12px 0 24px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.dialog div {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.dialog div button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.dialog div .destroy {
+  font-weight: 600;
+  color: var(--alert);
+  border-color: currentColor;
+}
+
+@media (max-width: 1079px) {
+  .nexus:has([data-view="workspace"]) .toasts {
+    bottom: 12px;
+    left: 50%;
+  }
+
+  .menuButton {
+    display: inline-grid;
+    width: 44px;
+    height: 44px;
+    margin-left: 4px;
+  }
+
+  .brand {
+    width: auto;
+    padding: 0 10px;
+  }
+
+  .sidebar {
+    z-index: 8;
+    width: min(300px, 84vw);
+    background: var(--solid);
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease, visibility 0s 0.22s;
+  }
+
+  .sidebar[data-open="true"] {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.22s ease;
+  }
+
+  .navItem {
+    min-height: 44px;
+  }
+
+  .scrim {
+    position: fixed;
+    z-index: 7;
+    inset: var(--topbar) 0 0;
+    display: block;
+    background: rgba(3, 6, 26, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus *,
+  .nexus *::before,
+  .nexus *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

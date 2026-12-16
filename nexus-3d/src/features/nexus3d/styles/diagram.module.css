@@ -1,0 +1,71 @@
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.compact {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.edge path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+
+.edge[data-tone="shared"] path {
+  stroke: var(--violet);
+  stroke-width: 2.2;
+  opacity: 1;
+}
+
+.edge[data-tone="alert"] path {
+  stroke: var(--alert);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.edge .arrow {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rejected {
+  fill: none;
+  stroke: var(--alert);
+  stroke-dasharray: 7 6;
+  stroke-width: 2.4;
+}
+
+.node path {
+  fill: var(--soft);
+  stroke: none;
+}
+
+.node[data-kind="directory"] path {
+  fill: var(--blue);
+}
+
+.node[data-shared="true"] path {
+  fill: var(--violet);
+}
+
+.node[data-active="true"] path {
+  fill: var(--accent);
+}
+
+.node text {
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.node[data-active="true"] text {
+  font-weight: 700;
+  fill: var(--accent);
+}

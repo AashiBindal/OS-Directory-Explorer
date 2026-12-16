@@ -1,0 +1,39 @@
+.workspace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tabs {
+  display: none;
+}
+
+@media (max-width: 1079px) {
+  .workspace {
+    position: static;
+    padding-top: var(--topbar);
+    overflow: visible;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-block: 1px solid var(--line);
+  }
+
+  .tabs button {
+    min-height: 46px;
+    color: var(--soft);
+  }
+
+  .tabs button[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: inset 0 -3px var(--accent);
+  }
+
+  .workspace[data-tab="details"] > section:last-child,
+  .workspace[data-tab="terminal"] > aside {
+    display: none;
+  }
+}
